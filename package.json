@@ -1,0 +1,13 @@
+{
+  "name": "stencil-form-associated-load-failure",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "stencil build",
+    "start": "npm run build && node server.mjs"
+  },
+  "devDependencies": {
+    "@stencil/core": "4.45.8"
+  }
+}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Failed load of a form-associated component</title>
+    <script type="module" src="/build/repro.esm.js"></script>
+  </head>
+  <body>
+    <p>Seconds since load: <span id="clock">0</span></p>
+    <form>
+      <my-input></my-input>
+    </form>
+    <script>
+      let seconds = 0;
+      setInterval(() => (document.querySelector('#clock').textContent = String(++seconds)), 1000);
+
+      // Stencil retries a failed load when the element is reconnected, and gives up after the third attempt
+      const reconnect = () => document.querySelector('form').append(document.querySelector('my-input'));
+      setTimeout(reconnect, 3000);
+      setTimeout(reconnect, 6000);
+    </script>
+  </body>
+</html>
